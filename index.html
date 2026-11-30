@@ -42,6 +42,32 @@
     <p>Benvenuto in VirtualPal.<br>
        Cominciamo a conoscerci?</p>
     <small>Primo prototipo — versione 0.1</small>
+        <p>
+      <button id="parla" type="button"
+        style="padding:14px 24px; border:0;
+        border-radius:24px; font:inherit;
+        background:#b8f5ff; color:#101827;">
+        Parla con Hal
+      </button>
+    </p>
+
+    <div id="conversazione" hidden>
+      <label for="messaggio">Ti ascolto, Giorgio.</label>
+      <p>
+        <textarea id="messaggio" rows="4"
+          placeholder="Scrivi o detta una frase…"
+          style="box-sizing:border-box; width:100%;
+          padding:12px; border-radius:12px;
+          font:inherit;"></textarea>
+      </p>
+    </div>
+
+    <script>
+      document.getElementById("parla").onclick = () => {
+        document.getElementById("conversazione").hidden = false;
+        document.getElementById("messaggio").focus();
+      };
+    </script>
   </main>
 </body>
 </html>
