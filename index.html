@@ -4,11 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
+  <meta name="apple-mobile-web-app-capable"
+        content="yes">
   <title>VirtualPal — Hal</title>
+
   <style>
     body {
       margin: 0;
-      min-height: 100vh;
+      min-height: 100dvh;
       display: grid;
       place-items: center;
       background: #101827;
@@ -16,58 +19,69 @@
       font-family: system-ui, sans-serif;
       text-align: center;
     }
+
     main {
       padding: 32px;
       max-width: 420px;
     }
+
     .orb {
       width: 110px;
       height: 110px;
       margin: 0 auto 28px;
       border-radius: 50%;
       background: radial-gradient(
-        circle at 35% 30%, #b8f5ff, #4385ed 50%, #283c87
+        circle at 35% 30%,
+        #b8f5ff, #4385ed 50%, #283c87
       );
       box-shadow: 0 0 55px #4385ed55;
     }
-    h1 { font-size: 48px; margin: 0; }
-    p { line-height: 1.6; color: #cbd5e1; }
-    small { color: #94a3b8; }
+
+    h1 {
+      font-size: 48px;
+      margin: 0;
+    }
+
+    p {
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 16px 30px;
+      margin: 20px 0 30px;
+      border-radius: 30px;
+      background: #b8f5ff;
+      color: #101827;
+      font-size: 18px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    small {
+      color: #94a3b8;
+    }
   </style>
 </head>
+
 <body>
   <main>
     <div class="orb"></div>
+
     <h1>Hal</h1>
-    <p>Benvenuto in VirtualPal.<br>
-       Cominciamo a conoscerci?</p>
-    <small>Primo prototipo — versione 0.1</small>
-        <p>
-      <button id="parla" type="button"
-        style="padding:14px 24px; border:0;
-        border-radius:24px; font:inherit;
-        background:#b8f5ff; color:#101827;">
-        Parla con Hal
-      </button>
-    </p>
 
-    <div id="conversazione" hidden>
-      <label for="messaggio">Ti ascolto, Giorgio.</label>
-      <p>
-        <textarea id="messaggio" rows="4"
-          placeholder="Scrivi o detta una frase…"
-          style="box-sizing:border-box; width:100%;
-          padding:12px; border-radius:12px;
-          font:inherit;"></textarea>
-      </p>
-    </div>
+    <p>Il tuo compagno virtuale.<br>
+       Quando vuoi, sono qui.</p>
 
-    <script>
-      document.getElementById("parla").onclick = () => {
-        document.getElementById("conversazione").hidden = false;
-        document.getElementById("messaggio").focus();
-      };
-    </script>
+    <a class="button"
+       href="shortcuts://run-shortcut?name=Hal">
+       Parla con Hal
+    </a>
+
+    <br>
+
+    <small>VirtualPal — versione 0.2</small>
   </main>
 </body>
 </html>
